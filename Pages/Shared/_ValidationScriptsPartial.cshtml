@@ -1,0 +1,16 @@
+<environment include="Development">
+    <script>
+        // Minimal client-side validation: prevent submit when inputs invalid
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('form').forEach(function (form) {
+                form.addEventListener('submit', function (e) {
+                    if (!form.checkValidity()) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        form.classList.add('was-validated');
+                    }
+                }, false);
+            });
+        });
+    </script>
+</environment>

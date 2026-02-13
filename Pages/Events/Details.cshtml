@@ -1,0 +1,21 @@
+@page
+@model EventEase.Pages.Events.DetailsModel
+@{
+    ViewData["Title"] = Model.Event?.Title ?? "Event Details";
+}
+
+<h1>@Model.Event?.Title</h1>
+
+@if (Model.Event == null)
+{
+    <p class="error">Event not found.</p>
+}
+else
+{
+    <div class="card">
+        <p><strong>Date:</strong> @Model.Event.Date.ToString("f")</p>
+        <p><strong>Location:</strong> @Model.Event.Location</p>
+        <p>@Model.Event.Description</p>
+        <a class="btn" href="/Register?eventId=@Model.Event.Id">Register</a>
+    </div>
+}

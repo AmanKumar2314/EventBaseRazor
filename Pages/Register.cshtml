@@ -1,0 +1,36 @@
+@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<h1>Register for Event</h1>
+
+@if (Model.Event == null)
+{
+    <p class="error">Event not found.</p>
+}
+else
+{
+    <div class="card">
+        <h2>@Model.Event.Title</h2>
+        <form method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Registration.EventId" />
+            <div>
+                <label asp-for="Registration.Name"></label>
+                <input asp-for="Registration.Name" />
+                <span class="error" asp-validation-for="Registration.Name"></span>
+            </div>
+            <div>
+                <label asp-for="Registration.Email"></label>
+                <input asp-for="Registration.Email" />
+                <span class="error" asp-validation-for="Registration.Email"></span>
+            </div>
+            <div>
+                <button class="btn" type="submit">Submit Registration</button>
+            </div>
+        </form>
+        <partial name="_ValidationScriptsPartial" />
+    </div>
+}

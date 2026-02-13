@@ -1,0 +1,29 @@
+@page
+@model EventEase.Pages.Admin.AttendanceModel
+@{
+    ViewData["Title"] = "Attendance";
+}
+
+<h1>Attendance Tracker</h1>
+
+@foreach (var ev in Model.Events)
+{
+    <div class="card">
+        <h2>@ev.Title (@Model.GetRegistrationCount(ev.Id) registered)</h2>
+        <ul>
+            @foreach (var r in Model.GetRegistrations(ev.Id))
+            {
+                <li>
+                    @r.Name (@r.Email) - Attended: @r.Attended
+                    <form method="post" style="display:inline; margin-left:1rem;">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="eventId" value="@ev.Id" />
+                        <input type="hidden" name="email" value="@r.Email" />
+                        <input type="hidden" name="attended" value="true" />
+                        <button class="btn" type="submit">Mark Attended</button>
+                    </form>
+                </li>
+            }
+        </ul>
+    </div>
+}

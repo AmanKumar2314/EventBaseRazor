@@ -1,0 +1,14 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<h1>Error</h1>
+
+@if (Model.ResponseStatusCode != null)
+{
+    <p class="error">Status code: @Model.ResponseStatusCode</p>
+}
+
+<p>@Model.Message</p>

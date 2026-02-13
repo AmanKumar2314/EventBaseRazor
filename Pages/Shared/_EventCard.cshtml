@@ -1,0 +1,78 @@
+@model EventEase.Models.Event
+<div class="card" data-event-id="@Model.Id">
+    <div class="view-mode">
+        <h2 class="title">@Model.Title</h2>
+        <p><strong>Date:</strong> <span class="date">@Model.Date.ToString("f")</span></p>
+        <p><strong>Location:</strong> <span class="location">@Model.Location</span></p>
+        <p class="description">@Model.Description</p>
+        <a class="btn" asp-page="/Events/Details" asp-route-eventId="@Model.Id">Details</a>
+        <a class="btn" asp-page="/Register" asp-route-eventId="@Model.Id">Register</a>
+        <button class="btn edit-btn" type="button">Edit</button>
+    </div>
+
+    <form class="edit-mode" method="post" asp-page="/Events/Edit" style="display:none; margin-top:1rem;">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Event.Id" value="@Model.Id" />
+        <div>
+            <label>Title</label>
+            <input name="Event.Title" class="input-title" value="@Model.Title" />
+        </div>
+        <div>
+            <label>Date</label>
+            <input name="Event.Date" class="input-date" value="@Model.Date.ToString("yyyy-MM-ddTHH:mm")" type="datetime-local" />
+        </div>
+        <div>
+            <label>Location</label>
+            <input name="Event.Location" class="input-location" value="@Model.Location" />
+        </div>
+        <div>
+            <label>Description</label>
+            <textarea name="Event.Description" class="input-description">@Model.Description</textarea>
+        </div>
+        <div style="margin-top:0.5rem;">
+            <button class="btn save-btn" type="submit">Save</button>
+            <button class="btn cancel-btn" type="button">Cancel</button>
+        </div>
+    </form>
+
+    <script>
+        (function () {
+            const card = document.currentScript.closest('.card');
+            const editBtn = card.querySelector('.edit-btn');
+            const view = card.querySelector('.view-mode');
+            const form = card.querySelector('.edit-mode');
+            const cancel = card.querySelector('.cancel-btn');
+
+            const titleEl = card.querySelector('.title');
+            const dateEl = card.querySelector('.date');
+            const locEl = card.querySelector('.location');
+            const descEl = card.querySelector('.description');
+
+            const inputTitle = card.querySelector('.input-title');
+            const inputDate = card.querySelector('.input-date');
+            const inputLoc = card.querySelector('.input-location');
+            const inputDesc = card.querySelector('.input-description');
+
+            function toggleEdit(on) {
+                view.style.display = on ? 'none' : '';
+                form.style.display = on ? '' : 'none';
+            }
+
+            editBtn.addEventListener('click', function () { toggleEdit(true); });
+            cancel.addEventListener('click', function () {
+                // reset inputs back to view values
+                inputTitle.value = titleEl.textContent.trim();
+                // date input uses iso format; keep it as-is
+                inputLoc.value = locEl.textContent.trim();
+                inputDesc.value = descEl.textContent.trim();
+                toggleEdit(false);
+            });
+
+            // two-way live binding: update view elements as user types
+            inputTitle.addEventListener('input', function () { titleEl.textContent = inputTitle.value; });
+            inputLoc.addEventListener('input', function () { locEl.textContent = inputLoc.value; });
+            inputDesc.addEventListener('input', function () { descEl.textContent = inputDesc.value; });
+            inputDate.addEventListener('input', function () { try { const d = new Date(inputDate.value); dateEl.textContent = d.toLocaleString(); } catch (e) {} });
+        })();
+    </script>
+</div>

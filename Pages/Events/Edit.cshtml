@@ -1,0 +1,45 @@
+@page
+@model EventEase.Pages.Events.EditModel
+@{
+    ViewData["Title"] = "Edit Event";
+}
+
+<h1>Edit Event</h1>
+
+@if (Model.Event == null)
+{
+    <p class="error">Event not found.</p>
+}
+else
+{
+    <div class="card">
+        <form method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Event.Id" />
+            <div>
+                <label asp-for="Event.Title"></label>
+                <input asp-for="Event.Title" />
+            </div>
+            <div>
+                <label asp-for="Event.Description"></label>
+                <textarea asp-for="Event.Description"></textarea>
+            </div>
+            <div>
+                <label asp-for="Event.Date"></label>
+                <input asp-for="Event.Date" type="datetime-local" />
+            </div>
+            <div>
+                <label asp-for="Event.Location"></label>
+                <input asp-for="Event.Location" />
+            </div>
+            <div>
+                <label asp-for="Event.Capacity"></label>
+                <input asp-for="Event.Capacity" type="number" />
+            </div>
+            <div>
+                <button class="btn" type="submit">Save</button>
+                <a class="btn" asp-page="/Index">Cancel</a>
+            </div>
+        </form>
+    </div>
+}

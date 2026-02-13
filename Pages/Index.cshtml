@@ -1,0 +1,12 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Upcoming Events";
+}
+
+<h1>Upcoming Events</h1>
+
+@foreach (var ev in Model.Events)
+{
+    <partial name="_EventCard" model="ev" />
+}
